@@ -1,0 +1,29 @@
+from typing import List
+
+class Solution:
+    def search(self, nums: List[int], target: int) -> bool:
+        low = 0
+        high = len(nums) - 1
+
+        while low <= high:
+            mid = low + (high - low) // 2
+
+            if nums[mid] == target:
+                return True
+
+            if nums[low] == nums[mid]:
+                low += 1
+            elif nums[mid] == nums[high]:
+                high -= 1
+            elif nums[low] < nums[mid]:  # Left half is sorted
+                if nums[low] <= target < nums[mid]:
+                    high = mid - 1
+                else:
+                    low = mid + 1
+            else:  # Right half is sorted (nums[mid] < nums[high])
+                if nums[mid] < target <= nums[high]:
+                    low = mid + 1
+                else:
+                    high = mid - 1
+        
+        return False

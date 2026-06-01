@@ -1,0 +1,26 @@
+# Environments
+.env
+venv/
+__pycache__/
+
+# Logs
+*.log
+
+# Images
+*.png
+
+# Playwright / Chrome
+chrome_user_data/
+chrome_user_data_dir/
+
+# State
+state.json
+storage_state.json
+
+# Trace and dump files
+*.log
+dump.html
+mappings.json
+sample.txt
+sample_main.txt
+test_email_out.txt
